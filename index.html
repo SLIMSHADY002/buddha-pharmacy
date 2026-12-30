@@ -8,11 +8,13 @@
 </head>
 <body>
 
+  <!-- ================= TOP BAR ================= -->
   <div class="topbar">
     <span>🟢 UPFSDA / DPCO 2013 Public Disclosure Portal</span>
     <button id="themeToggle" class="pill-btn" type="button" title="Toggle Dark Mode">🌙 Dark Mode</button>
   </div>
 
+  <!-- ================= HERO HEADER ================= -->
   <header class="hero">
     <div class="hero-content">
       <h1>💊 Lord Buddha Pharmacy</h1>
@@ -30,16 +32,20 @@
 
   <main class="container">
 
+    <!-- ================= SECTION 1: LICENSE DETAILS ================= -->
     <section id="license" class="card reveal">
       <h2>📜 License Details</h2>
       <ul class="info-list">
         <li><strong>Pharmacy Name:</strong> Lord Buddha Pharmacy</li>
         <li>
           <strong>License Number:</strong>
-          <span id="maskedLicense" class="masked-license">••••••••••••</span>
+          <span id="maskedLicense" class="masked-license">Loading...</span>
           <span id="realLicense" class="real-license" hidden></span>
+
           <button id="unlockLicenseBtn" class="pill-btn small-btn" type="button">🔓 Unlock</button>
           <button id="lockLicenseBtn" class="pill-btn small-btn" type="button" hidden>🔒 Hide</button>
+
+          <!-- PIN Entry Row -->
           <div id="pinBox" class="pin-box" hidden>
             <input type="password" id="licensePinInput" inputmode="numeric" maxlength="6" placeholder="Enter PIN">
             <button id="verifyPinBtn" class="pill-btn small-btn" type="button">Verify</button>
@@ -51,6 +57,7 @@
       </ul>
     </section>
 
+    <!-- ================= SECTION 2: PHARMACIST DETAILS ================= -->
     <section id="pharmacist" class="card reveal">
       <h2>🧑‍⚕️ Registered Pharmacist</h2>
       <div class="pharmacist-card center">
@@ -64,6 +71,7 @@
       </div>
     </section>
 
+    <!-- ================= SECTION 3: WEEKLY STOCK ================= -->
     <section id="stock" class="card reveal">
       <h2>📦 Weekly Stock Information</h2>
 
@@ -135,6 +143,7 @@
       </div>
     </section>
 
+    <!-- ================= SECTION 4: HOSPITAL PRICE LIST ================= -->
     <section id="hospital-pricing" class="card reveal">
       <h2>🏥 Price List (Hospital / In-Patient Pharmacy)</h2>
       <p class="muted-note">Applicable only where patients have no practical alternative.</p>
@@ -162,6 +171,7 @@
       </div>
     </section>
 
+    <!-- ================= HEALTH TIP BANNER ================= -->
     <div class="tip-banner reveal">
       <span class="tip-icon">💡</span>
       <p id="healthTip">Loading tip...</p>
@@ -170,15 +180,18 @@
 
   </main>
 
+  <!-- ================= FOOTER ================= -->
   <footer>
-    <p>💊 <strong>Lord Buddha Pharmacy</strong> | License: <span id="footerLicense">Masked</span> | Last Updated: <span id="footerDate">29-12-2026</span></p>
+    <p>💊 <strong>Lord Buddha Pharmacy</strong> | License: <span id="footerLicense">Loading...</span> | Last Updated: <span id="footerDate">29-12-2026</span></p>
     <p>Maintained for public disclosure as per UPFSDA / DPCO 2013 guidelines.</p>
   </footer>
 
+  <!-- ================= FLOATING QR BUTTON ================= -->
   <button id="openQrModal" class="floating-qr-btn" type="button" title="Show QR Code to open this site">
     📱 QR Code
   </button>
 
+  <!-- ================= QR MODAL ================= -->
   <div id="qrModal" class="modal-overlay" hidden>
     <div class="modal-box">
       <button id="closeQrModal" class="modal-close" type="button" aria-label="Close">✖</button>
@@ -194,6 +207,7 @@
     </div>
   </div>
 
+  <!-- ================= QR LIBRARY ================= -->
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script src="script.js"></script>
 </body>
