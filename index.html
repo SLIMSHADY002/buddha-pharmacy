@@ -8,13 +8,11 @@
 </head>
 <body>
 
-  <!-- ================= TOP BAR ================= -->
   <div class="topbar">
     <span>🟢 UPFSDA / DPCO 2013 Public Disclosure Portal</span>
-    <button id="themeToggle" class="pill-btn" title="Toggle Dark Mode">🌙 Dark Mode</button>
+    <button id="themeToggle" class="pill-btn" type="button" title="Toggle Dark Mode">🌙 Dark Mode</button>
   </div>
 
-  <!-- ================= HERO HEADER ================= -->
   <header class="hero">
     <div class="hero-content">
       <h1>💊 Lord Buddha Pharmacy</h1>
@@ -32,7 +30,6 @@
 
   <main class="container">
 
-    <!-- ================= SECTION 1: LICENSE DETAILS ================= -->
     <section id="license" class="card reveal">
       <h2>📜 License Details</h2>
       <ul class="info-list">
@@ -41,11 +38,8 @@
           <strong>License Number:</strong>
           <span id="maskedLicense" class="masked-license">••••••••••••</span>
           <span id="realLicense" class="real-license" hidden></span>
-
           <button id="unlockLicenseBtn" class="pill-btn small-btn" type="button">🔓 Unlock</button>
           <button id="lockLicenseBtn" class="pill-btn small-btn" type="button" hidden>🔒 Hide</button>
-
-          <!-- PIN Entry Row -->
           <div id="pinBox" class="pin-box" hidden>
             <input type="password" id="licensePinInput" inputmode="numeric" maxlength="6" placeholder="Enter PIN">
             <button id="verifyPinBtn" class="pill-btn small-btn" type="button">Verify</button>
@@ -57,7 +51,6 @@
       </ul>
     </section>
 
-    <!-- ================= SECTION 2: PHARMACIST DETAILS ================= -->
     <section id="pharmacist" class="card reveal">
       <h2>🧑‍⚕️ Registered Pharmacist</h2>
       <div class="pharmacist-card center">
@@ -71,7 +64,6 @@
       </div>
     </section>
 
-    <!-- ================= SECTION 3: WEEKLY STOCK ================= -->
     <section id="stock" class="card reveal">
       <h2>📦 Weekly Stock Information</h2>
 
@@ -81,22 +73,14 @@
           <input type="text" id="stockSearch" placeholder="Search medicine by generic or brand name...">
         </div>
         <div class="filter-buttons">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="in">✅ In Stock</button>
-          <button class="filter-btn" data-filter="out">❌ Out of Stock</button>
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="in" type="button">✅ In Stock</button>
+          <button class="filter-btn" data-filter="out" type="button">❌ Out of Stock</button>
         </div>
       </div>
 
       <!-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> -->
       <!-- WEEKLY STOCK UPDATE: START                                 -->
-      <!--                                                            -->
-      <!-- OWNER INSTRUCTIONS:                                        -->
-      <!-- 1. Change the "Last Updated" date below                    -->
-      <!-- 2. Edit / add / remove <tr> rows inside <tbody>            -->
-      <!-- 3. Each <tr> MUST have data-status="in" or "out"           -->
-      <!-- 4. Copy one <tr> line to add a new medicine                -->
-      <!-- 5. Also update the footer date at the bottom of the page   -->
-      <!--                                                            -->
       <!-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> -->
 
       <p class="updated-note">
@@ -115,7 +99,6 @@
             </tr>
           </thead>
           <tbody>
-            <!-- COPY ONE <tr> LINE BELOW TO ADD A NEW DRUG -->
             <tr data-status="in">
               <td>Paracetamol</td>
               <td>Dolo 650</td>
@@ -137,7 +120,6 @@
               <td>25.00</td>
               <td><span class="status-pill out">Out of Stock</span></td>
             </tr>
-            <!-- ADD NEW DRUG LINES ABOVE THIS COMMENT -->
           </tbody>
         </table>
       </div>
@@ -148,12 +130,11 @@
       <!-- <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< -->
 
       <div class="stock-footer-actions">
-        <button id="resetStockView" class="pill-btn">🔄 Reset View</button>
-        <button id="printStock" class="pill-btn">🖨️ Print Stock List</button>
+        <button id="resetStockView" class="pill-btn" type="button">🔄 Reset View</button>
+        <button id="printStock" class="pill-btn" type="button">🖨️ Print Stock List</button>
       </div>
     </section>
 
-    <!-- ================= SECTION 4: HOSPITAL PRICE LIST ================= -->
     <section id="hospital-pricing" class="card reveal">
       <h2>🏥 Price List (Hospital / In-Patient Pharmacy)</h2>
       <p class="muted-note">Applicable only where patients have no practical alternative.</p>
@@ -181,43 +162,38 @@
       </div>
     </section>
 
-    <!-- ================= HEALTH TIP BANNER ================= -->
     <div class="tip-banner reveal">
       <span class="tip-icon">💡</span>
       <p id="healthTip">Loading tip...</p>
-      <button id="nextTip" class="pill-btn">Next Tip ➡️</button>
+      <button id="nextTip" class="pill-btn" type="button">Next Tip ➡️</button>
     </div>
 
   </main>
 
-  <!-- ================= FOOTER ================= -->
   <footer>
     <p>💊 <strong>Lord Buddha Pharmacy</strong> | License: <span id="footerLicense">Masked</span> | Last Updated: <span id="footerDate">29-12-2026</span></p>
     <p>Maintained for public disclosure as per UPFSDA / DPCO 2013 guidelines.</p>
   </footer>
 
-  <!-- ================= FLOATING QR BUTTON ================= -->
-  <button id="openQrModal" class="floating-qr-btn" title="Show QR Code to open this site">
+  <button id="openQrModal" class="floating-qr-btn" type="button" title="Show QR Code to open this site">
     📱 QR Code
   </button>
 
-  <!-- ================= QR MODAL ================= -->
   <div id="qrModal" class="modal-overlay" hidden>
     <div class="modal-box">
-      <button id="closeQrModal" class="modal-close" aria-label="Close">✖</button>
+      <button id="closeQrModal" class="modal-close" type="button" aria-label="Close">✖</button>
       <h3>📱 Scan to Open Lord Buddha Pharmacy Website</h3>
       <p class="muted-note">Point your phone camera at this QR code. It will open this website directly.</p>
       <div id="qrContainer" class="qr-container"></div>
       <p id="qrUrlText" class="qr-url-text"></p>
       <div class="modal-actions">
-        <button id="downloadQrBtn" class="pill-btn">⬇️ Download QR</button>
-        <button id="copyUrlBtn" class="pill-btn">📋 Copy URL</button>
+        <button id="downloadQrBtn" class="pill-btn" type="button">⬇️ Download QR</button>
+        <button id="copyUrlBtn" class="pill-btn" type="button">📋 Copy URL</button>
       </div>
       <p id="copyFeedback" class="copy-feedback" hidden>✅ URL copied!</p>
     </div>
   </div>
 
-  <!-- ================= QR LIBRARY ================= -->
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script src="script.js"></script>
 </body>
