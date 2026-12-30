@@ -1,5 +1,5 @@
 // ============================================================
-// BUDDHA PHARMACY — Complete Interactive Static Site Script
+// LORD BUDDHA PHARMACY — Complete Interactive Static Site Script
 // ============================================================
 
 // ---------- 1. DARK MODE TOGGLE ----------
@@ -57,7 +57,7 @@ filterButtons.forEach(btn => {
   });
 });
 
-// ---------- 3. CLICK ROW TO TOGGLE STATUS (playful) ----------
+// ---------- 3. CLICK ROW TO TOGGLE STATUS ----------
 document.addEventListener("click", e => {
   const row = e.target.closest("#stockTable tbody tr");
   if (!row) return;
@@ -190,7 +190,7 @@ downloadQrBtn.addEventListener("click", () => {
   }
 
   const link = document.createElement("a");
-  link.download = "buddha-pharmacy-qr.png";
+  link.download = "lord-buddha-pharmacy-qr.png";
   link.href = dataUrl;
   link.click();
 });
@@ -211,3 +211,31 @@ copyUrlBtn.addEventListener("click", async () => {
     setTimeout(() => { copyFeedback.hidden = true; }, 2000);
   }
 });
+
+// ============================================================
+// 9. MASKED LICENSE NUMBER (LAST 4 DIGITS HIDDEN + PIN UNLOCK)
+// ============================================================
+// CHANGE THESE TWO VALUES BELOW:
+const LICENSE_PIN = "1234"; // <-- Set your secret PIN here
+const REAL_LICENSE_NUMBER = "UP-LKO-20B-123456"; // <-- Put your actual license number here
+
+const maskedLicenseEl = document.getElementById("maskedLicense");
+const realLicenseEl = document.getElementById("realLicense");
+const unlockLicenseBtn = document.getElementById("unlockLicenseBtn");
+const lockLicenseBtn = document.getElementById("lockLicenseBtn");
+const pinBox = document.getElementById("pinBox");
+const licensePinInput = document.getElementById("licensePinInput");
+const verifyPinBtn = document.getElementById("verifyPinBtn");
+const pinError = document.getElementById("pinError");
+const footerLicenseEl = document.getElementById("footerLicense");
+
+function getPartiallyMaskedLicense() {
+  const raw = (REAL_LICENSE_NUMBER || "").trim();
+  if (raw.length <= 4) {
+    return "••••";
+  }
+  const visiblePart = raw.slice(0, raw.length - 4);
+  return visiblePart + "••••";
+}
+
+function unlockLicense() {
