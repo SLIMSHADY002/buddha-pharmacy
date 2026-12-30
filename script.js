@@ -2,7 +2,7 @@
 // LORD BUDDHA PHARMACY — Complete Interactive Static Site Script
 // ============================================================
 
-// ---------- 1. DARK MODE TOGGLE ----------
+// ---------- 1. DARK MODE ----------
 const themeToggle = document.getElementById("themeToggle");
 themeToggle.addEventListener("click", () => {
   document.body.classList.toggle("dark");
@@ -10,7 +10,6 @@ themeToggle.addEventListener("click", () => {
   themeToggle.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
   localStorage.setItem("buddhaTheme", isDark ? "dark" : "light");
 });
-
 if (localStorage.getItem("buddhaTheme") === "dark") {
   document.body.classList.add("dark");
   themeToggle.textContent = "☀️ Light Mode";
@@ -20,7 +19,6 @@ if (localStorage.getItem("buddhaTheme") === "dark") {
 const searchInput = document.getElementById("stockSearch");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const noResults = document.getElementById("noResults");
-
 let currentFilter = "all";
 
 function getStockRows() {
@@ -30,24 +28,19 @@ function getStockRows() {
 function applyStockFilters() {
   const query = (searchInput.value || "").toLowerCase().trim();
   let visibleCount = 0;
-
   getStockRows().forEach(row => {
     const text = row.textContent.toLowerCase();
     const status = row.getAttribute("data-status") || "in";
     const matchesSearch = text.includes(query);
-    const matchesFilter =
-      currentFilter === "all" || status === currentFilter;
-
+    const matchesFilter = currentFilter === "all" || status === currentFilter;
     const show = matchesSearch && matchesFilter;
     row.style.display = show ? "" : "none";
     if (show) visibleCount++;
   });
-
   noResults.hidden = visibleCount !== 0;
 }
 
 searchInput.addEventListener("input", applyStockFilters);
-
 filterButtons.forEach(btn => {
   btn.addEventListener("click", () => {
     filterButtons.forEach(b => b.classList.remove("active"));
@@ -57,15 +50,13 @@ filterButtons.forEach(btn => {
   });
 });
 
-// ---------- 3. CLICK ROW TO TOGGLE STATUS ----------
+// ---------- 3. CLICK ROW TO TOGGLE ----------
 document.addEventListener("click", e => {
   const row = e.target.closest("#stockTable tbody tr");
   if (!row) return;
-
   const current = row.getAttribute("data-status") || "in";
   const next = current === "in" ? "out" : "in";
   row.setAttribute("data-status", next);
-
   const pill = row.querySelector(".status-pill");
   if (pill) {
     pill.classList.toggle("in", next === "in");
@@ -74,7 +65,7 @@ document.addEventListener("click", e => {
   }
 });
 
-// ---------- 4. RESET VIEW ----------
+// ---------- 4. RESET ----------
 document.getElementById("resetStockView").addEventListener("click", () => {
   searchInput.value = "";
   currentFilter = "all";
@@ -83,12 +74,10 @@ document.getElementById("resetStockView").addEventListener("click", () => {
   applyStockFilters();
 });
 
-// ---------- 5. PRINT STOCK LIST ----------
-document.getElementById("printStock").addEventListener("click", () => {
-  window.print();
-});
+// ---------- 5. PRINT ----------
+document.getElementById("printStock").addEventListener("click", () => window.print());
 
-// ---------- 6. HEALTH TIPS ROTATOR ----------
+// ---------- 6. HEALTH TIPS ----------
 const healthTips = [
   "💧 Drink plenty of water and stay hydrated.",
   "🥗 Eat a balanced diet rich in fruits and vegetables.",
@@ -99,20 +88,17 @@ const healthTips = [
   "🩺 Get your blood pressure and sugar checked regularly.",
   "🚭 Avoid tobacco and excessive alcohol for a healthier life."
 ];
-
 let tipIndex = 0;
 const tipEl = document.getElementById("healthTip");
 const nextTipBtn = document.getElementById("nextTip");
-
 function showTip() {
   tipEl.textContent = healthTips[tipIndex];
   tipIndex = (tipIndex + 1) % healthTips.length;
 }
-
 showTip();
 nextTipBtn.addEventListener("click", showTip);
 
-// ---------- 7. SCROLL REVEAL ANIMATION ----------
+// ---------- 7. REVEAL ----------
 const revealEls = document.querySelectorAll(".reveal");
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -122,10 +108,9 @@ const observer = new IntersectionObserver(entries => {
     }
   });
 }, { threshold: 0.12 });
-
 revealEls.forEach(el => observer.observe(el));
 
-// ---------- 8. QR CODE MODAL ----------
+// ---------- 8. QR MODAL ----------
 const openQrModalBtn = document.getElementById("openQrModal");
 const closeQrModalBtn = document.getElementById("closeQrModal");
 const qrModal = document.getElementById("qrModal");
@@ -134,14 +119,12 @@ const qrUrlText = document.getElementById("qrUrlText");
 const downloadQrBtn = document.getElementById("downloadQrBtn");
 const copyUrlBtn = document.getElementById("copyUrlBtn");
 const copyFeedback = document.getElementById("copyFeedback");
-
 let currentSiteUrl = window.location.href;
 
 function generateQrCode() {
   qrContainer.innerHTML = "";
   currentSiteUrl = window.location.href;
   qrUrlText.textContent = currentSiteUrl;
-
   new QRCode(qrContainer, {
     text: currentSiteUrl,
     width: 220,
@@ -164,31 +147,16 @@ function closeQrModal() {
 
 openQrModalBtn.addEventListener("click", openQrModal);
 closeQrModalBtn.addEventListener("click", closeQrModal);
-
-qrModal.addEventListener("click", e => {
-  if (e.target === qrModal) closeQrModal();
-});
-
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && !qrModal.hidden) closeQrModal();
-});
+qrModal.addEventListener("click", e => { if (e.target === qrModal) closeQrModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !qrModal.hidden) closeQrModal(); });
 
 downloadQrBtn.addEventListener("click", () => {
   const canvas = qrContainer.querySelector("canvas");
   const img = qrContainer.querySelector("img");
-
   let dataUrl = null;
-  if (canvas) {
-    dataUrl = canvas.toDataURL("image/png");
-  } else if (img && img.src) {
-    dataUrl = img.src;
-  }
-
-  if (!dataUrl) {
-    alert("QR code not ready yet. Please try again.");
-    return;
-  }
-
+  if (canvas) dataUrl = canvas.toDataURL("image/png");
+  else if (img && img.src) dataUrl = img.src;
+  if (!dataUrl) { alert("QR code not ready yet. Please try again."); return; }
   const link = document.createElement("a");
   link.download = "lord-buddha-pharmacy-qr.png";
   link.href = dataUrl;
@@ -212,12 +180,9 @@ copyUrlBtn.addEventListener("click", async () => {
   }
 });
 
-// ============================================================
-// 9. MASKED LICENSE NUMBER (LAST 4 DIGITS HIDDEN + PIN UNLOCK)
-// ============================================================
-// CHANGE THESE TWO VALUES BELOW:
-const LICENSE_PIN = "1234"; // <-- Set your secret PIN here
-const REAL_LICENSE_NUMBER = "UP-LKO-20B-123456"; // <-- Put your actual license number here
+// ---------- 9. MASKED LICENSE + PIN ----------
+const LICENSE_PIN = "1234"; // <-- CHANGE THIS
+const REAL_LICENSE_NUMBER = "UP-LKO-20B-123456"; // <-- CHANGE THIS
 
 const maskedLicenseEl = document.getElementById("maskedLicense");
 const realLicenseEl = document.getElementById("realLicense");
@@ -231,11 +196,14 @@ const footerLicenseEl = document.getElementById("footerLicense");
 
 function getPartiallyMaskedLicense() {
   const raw = (REAL_LICENSE_NUMBER || "").trim();
-  if (raw.length <= 4) {
-    return "••••";
-  }
-  const visiblePart = raw.slice(0, raw.length - 4);
-  return visiblePart + "••••";
+  if (raw.length <= 4) return "••••";
+  return raw.slice(0, raw.length - 4) + "••••";
 }
 
 function unlockLicense() {
+  maskedLicenseEl.hidden = true;
+  realLicenseEl.textContent = REAL_LICENSE_NUMBER;
+  realLicenseEl.hidden = false;
+  unlockLicenseBtn.hidden = true;
+  lockLicenseBtn.hidden = false;
+  pin
