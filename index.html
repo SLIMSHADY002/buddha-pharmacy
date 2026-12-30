@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Buddha Pharmacy — Public Disclosure & Live Stock</title>
+  <title>Lord Buddha Pharmacy — Public Disclosure & Live Stock</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,23 +33,35 @@
   <main class="container">
 
     <!-- ================= SECTION 1: LICENSE DETAILS ================= -->
-    <!-- Edit once. Update only if license details change. -->
     <section id="license" class="card reveal">
       <h2>📜 License Details</h2>
       <ul class="info-list">
-        <li><strong>Pharmacy Name:</strong> Buddha Pharmacy</li>
-        <li><strong>License Number:</strong> UP-XXXX-XXXX (Replace with actual)</li>
+        <li><strong>Pharmacy Name:</strong> Lord Buddha Pharmacy</li>
+        <li>
+          <strong>License Number:</strong>
+          <span id="maskedLicense" class="masked-license">••••••••••••</span>
+          <span id="realLicense" class="real-license" hidden></span>
+
+          <button id="unlockLicenseBtn" class="pill-btn small-btn" type="button">🔓 Unlock</button>
+          <button id="lockLicenseBtn" class="pill-btn small-btn" type="button" hidden>🔒 Hide</button>
+
+          <!-- PIN Entry Row -->
+          <div id="pinBox" class="pin-box" hidden>
+            <input type="password" id="licensePinInput" inputmode="numeric" maxlength="6" placeholder="Enter PIN">
+            <button id="verifyPinBtn" class="pill-btn small-btn" type="button">Verify</button>
+            <span id="pinError" class="pin-error" hidden>❌ Incorrect PIN</span>
+          </div>
+        </li>
         <li><strong>License Holder:</strong> [Your Name]</li>
         <li><strong>Premises Address:</strong> [Full Address, City, UP, PIN]</li>
       </ul>
     </section>
 
     <!-- ================= SECTION 2: PHARMACIST DETAILS ================= -->
-    <!-- Edit if pharmacist changes. -->
-        <section id="pharmacist" class="card reveal">
+    <section id="pharmacist" class="card reveal">
       <h2>🧑‍⚕️ Registered Pharmacist</h2>
       <div class="pharmacist-card center">
-        <img src="pharmacist.jpg" alt="Pharmacist Photo" class="pharmacist-photo"
+        <img src="pharmacist.jpeg" alt="Pharmacist Photo" class="pharmacist-photo"
              onerror="this.style.display='none'">
         <ul class="info-list">
           <li><strong>Name:</strong> [Pharmacist Name]</li>
@@ -142,7 +154,6 @@
     </section>
 
     <!-- ================= SECTION 4: HOSPITAL PRICE LIST ================= -->
-    <!-- Delete this entire section if NOT a hospital / in-patient pharmacy -->
     <section id="hospital-pricing" class="card reveal">
       <h2>🏥 Price List (Hospital / In-Patient Pharmacy)</h2>
       <p class="muted-note">Applicable only where patients have no practical alternative.</p>
@@ -181,7 +192,7 @@
 
   <!-- ================= FOOTER ================= -->
   <footer>
-    <p>💊 <strong>Buddha Pharmacy</strong> | License: UP-XXXX-XXXX | Last Updated: <span id="footerDate">29-12-2026</span></p>
+    <p>💊 <strong>Lord Buddha Pharmacy</strong> | License: <span id="footerLicense">Masked</span> | Last Updated: <span id="footerDate">29-12-2026</span></p>
     <p>Maintained for public disclosure as per UPFSDA / DPCO 2013 guidelines.</p>
   </footer>
 
@@ -194,13 +205,10 @@
   <div id="qrModal" class="modal-overlay" hidden>
     <div class="modal-box">
       <button id="closeQrModal" class="modal-close" aria-label="Close">✖</button>
-      <h3>📱 Scan to Open Buddha Pharmacy Website</h3>
+      <h3>📱 Scan to Open Lord Buddha Pharmacy Website</h3>
       <p class="muted-note">Point your phone camera at this QR code. It will open this website directly.</p>
-
       <div id="qrContainer" class="qr-container"></div>
-
       <p id="qrUrlText" class="qr-url-text"></p>
-
       <div class="modal-actions">
         <button id="downloadQrBtn" class="pill-btn">⬇️ Download QR</button>
         <button id="copyUrlBtn" class="pill-btn">📋 Copy URL</button>
