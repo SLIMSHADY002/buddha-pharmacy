@@ -65,7 +65,7 @@ document.addEventListener("click", e => {
   }
 });
 
-// ---------- 4. RESET ----------
+// ---------- 4. RESET VIEW ----------
 document.getElementById("resetStockView").addEventListener("click", () => {
   searchInput.value = "";
   currentFilter = "all";
@@ -75,7 +75,9 @@ document.getElementById("resetStockView").addEventListener("click", () => {
 });
 
 // ---------- 5. PRINT ----------
-document.getElementById("printStock").addEventListener("click", () => window.print());
+document.getElementById("printStock").addEventListener("click", () => {
+  window.print();
+});
 
 // ---------- 6. HEALTH TIPS ----------
 const healthTips = [
@@ -91,6 +93,7 @@ const healthTips = [
 let tipIndex = 0;
 const tipEl = document.getElementById("healthTip");
 const nextTipBtn = document.getElementById("nextTip");
+
 function showTip() {
   tipEl.textContent = healthTips[tipIndex];
   tipIndex = (tipIndex + 1) % healthTips.length;
@@ -98,7 +101,7 @@ function showTip() {
 showTip();
 nextTipBtn.addEventListener("click", showTip);
 
-// ---------- 7. REVEAL ----------
+// ---------- 7. REVEAL ANIMATION ----------
 const revealEls = document.querySelectorAll(".reveal");
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -147,8 +150,12 @@ function closeQrModal() {
 
 openQrModalBtn.addEventListener("click", openQrModal);
 closeQrModalBtn.addEventListener("click", closeQrModal);
-qrModal.addEventListener("click", e => { if (e.target === qrModal) closeQrModal(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !qrModal.hidden) closeQrModal(); });
+qrModal.addEventListener("click", e => {
+  if (e.target === qrModal) closeQrModal();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !qrModal.hidden) closeQrModal();
+});
 
 downloadQrBtn.addEventListener("click", () => {
   const canvas = qrContainer.querySelector("canvas");
@@ -156,7 +163,10 @@ downloadQrBtn.addEventListener("click", () => {
   let dataUrl = null;
   if (canvas) dataUrl = canvas.toDataURL("image/png");
   else if (img && img.src) dataUrl = img.src;
-  if (!dataUrl) { alert("QR code not ready yet. Please try again."); return; }
+  if (!dataUrl) {
+    alert("QR code not ready yet. Please try again.");
+    return;
+  }
   const link = document.createElement("a");
   link.download = "lord-buddha-pharmacy-qr.png";
   link.href = dataUrl;
@@ -180,9 +190,9 @@ copyUrlBtn.addEventListener("click", async () => {
   }
 });
 
-// ---------- 9. MASKED LICENSE + PIN ----------
-const LICENSE_PIN = "1234"; // <-- CHANGE THIS
-const REAL_LICENSE_NUMBER = "UP-LKO-20B-123456"; // <-- CHANGE THIS
+// ---------- 9. MASKED LICENSE (LAST 4 DIGITS HIDDEN) + PIN UNLOCK ----------
+const LICENSE_PIN = "1234"; // <-- CHANGE THIS TO YOUR SECRET PIN
+const REAL_LICENSE_NUMBER = "UP-LKO-20B-123456"; // <-- CHANGE THIS TO ACTUAL LICENSE
 
 const maskedLicenseEl = document.getElementById("maskedLicense");
 const realLicenseEl = document.getElementById("realLicense");
@@ -204,6 +214,63 @@ function unlockLicense() {
   maskedLicenseEl.hidden = true;
   realLicenseEl.textContent = REAL_LICENSE_NUMBER;
   realLicenseEl.hidden = false;
+
   unlockLicenseBtn.hidden = true;
   lockLicenseBtn.hidden = false;
-  pin
+
+  pinBox.hidden = true;
+  pinError.hidden = true;
+  licensePinInput.value = "";
+
+  if (footerLicenseEl) {
+    footerLicenseEl.textContent = REAL_LICENSE_NUMBER;
+  }
+}
+
+function lockLicense() {
+  realLicenseEl.hidden = true;
+  realLicenseEl.textContent = "";
+  maskedLicenseEl.hidden = false;
+  maskedLicenseEl.textContent = getPartiallyMaskedLicense();
+
+  unlockLicenseBtn.hidden = false;
+  lockLicenseBtn.hidden = true;
+
+  pinBox.hidden = true;
+  pinError.hidden = true;
+  licensePinInput.value = "";
+
+  if (footerLicenseEl) {
+    footerLicenseEl.textContent = getPartiallyMaskedLicense();
+  }
+}
+
+function checkPin() {
+  if (licensePinInput.value.trim() === LICENSE_PIN) {
+    unlockLicense();
+  } else {
+    pinError.hidden = false;
+    licensePinInput.value = "";
+    licensePinInput.focus();
+  }
+}
+
+unlockLicenseBtn.addEventListener("click", () => {
+  pinBox.hidden = false;
+  pinError.hidden = true;
+  licensePinInput.focus();
+});
+
+verifyPinBtn.addEventListener("click", checkPin);
+
+licensePinInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") checkPin();
+});
+
+lockLicenseBtn.addEventListener("click", lockLicense);
+
+// Initialize masked view on load
+maskedLicenseEl.textContent = getPartiallyMaskedLicense();
+if (footerLicenseEl) {
+  footerLicenseEl.textContent = getPartiallyMaskedLicense();
+}
